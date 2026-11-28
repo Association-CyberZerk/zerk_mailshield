@@ -1,0 +1,66 @@
+name: App Store
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: zerk_mailshield
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.APP_NAME }}
+
+      - name: Check the version
+        run: |
+          version=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' $APP_NAME/appinfo/info.xml)
+          test "v$version" = "${{ github.event.release.tag_name }}" || { echo "info.xml says $version"; exit 1; }
+          echo "APP_VERSION=$version" >> "$GITHUB_ENV"
+          echo "NC_MIN=$(sed -n 's:.*<nextcloud min-version="\([0-9]*\)".*:\1:p' $APP_NAME/appinfo/info.xml)" >> "$GITHUB_ENV"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, zip, openssl, gd, intl
+
+      - name: Package
+        run: |
+          mkdir -p build/$APP_NAME
+          cp -r $APP_NAME/{appinfo,css,img,js,l10n,lib,templates,LICENSE,README.md,CHANGELOG.md} build/$APP_NAME/
+
+      - name: Sign
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          curl -fsSL -o server.tar.bz2 "https://download.nextcloud.com/server/releases/latest-$NC_MIN.tar.bz2"
+          tar xjf server.tar.bz2
+          printf '%s\n' "$APP_PRIVATE_KEY" > app.key
+          curl -fsSL -o app.crt "https://raw.githubusercontent.com/nextcloud/app-certificate-requests/master/$APP_NAME/$APP_NAME.crt"
+          php nextcloud/occ integrity:sign-app --privateKey="$PWD/app.key" --certificate="$PWD/app.crt" --path="$PWD/build/$APP_NAME"
+          tar czf $APP_NAME-$APP_VERSION.tar.gz -C build $APP_NAME
+          rm app.key
+
+      - name: Attach to the release
+        id: attach
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: ${{ env.APP_NAME }}-${{ env.APP_VERSION }}.tar.gz
+          asset_name: ${{ env.APP_NAME }}-${{ env.APP_VERSION }}.tar.gz
+          tag: ${{ github.event.release.tag_name }}
+          overwrite: true
+
+      - name: Publish on apps.nextcloud.com
+        uses: nextcloud-libraries/nextcloud-appstore-push-action@v1
+        with:
+          app_name: ${{ env.APP_NAME }}
+          appstore_token: ${{ secrets.APPSTORE_TOKEN }}
+          download_url: ${{ steps.attach.outputs.browser_download_url }}
+          app_private_key: ${{ secrets.APP_PRIVATE_KEY }}

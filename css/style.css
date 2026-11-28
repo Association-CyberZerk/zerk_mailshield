@@ -1,0 +1,466 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Mail Shield – follows the Nextcloud light/dark theme variables. */
+
+.zms, .zms-nav {
+	/* fixed, WCAG AA contrast with white text in light and dark themes */
+	--zms-ok: #2b7a3d;
+	--zms-warn: #8f5b00;
+	--zms-bad: #c62828;
+	--zms-danger: #7a0000;
+	--zms-info: var(--color-primary-element, #00679e);
+	color: var(--color-main-text);
+}
+
+/* --- navigation ------------------------------------------------------------ */
+
+.zms-nav #zms-menu {
+	padding: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zms-nav #zms-menu li a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 12px;
+	min-height: 40px;
+	border-radius: var(--border-radius-element, 20px);
+	color: var(--color-main-text);
+	background-image: none !important;
+}
+
+.zms-nav #zms-menu li a:hover {
+	background-color: var(--color-background-hover);
+}
+
+.zms-nav #zms-menu li.active a {
+	background-color: var(--color-primary-element-light, var(--color-background-hover));
+	font-weight: 600;
+}
+
+.zms-nav #zms-menu .zms-ico {
+	width: 20px;
+	text-align: center;
+	opacity: 0.8;
+}
+
+.zms-nav {
+	display: flex;
+	flex-direction: column;
+}
+
+#app-content .zms {
+	padding: 16px 24px 48px 56px;
+	max-width: 1400px;
+	position: relative;
+}
+
+.zms-nav .zms-alias-filter {
+	padding: 12px;
+	margin-top: auto;
+}
+
+.zms-nav .zms-alias-filter select {
+	width: 100%;
+}
+
+.zms-nav .zms-alias-filter label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
+.zms .zms-header h2 {
+	margin: 8px 0 4px;
+	font-size: 1.6em;
+}
+
+.zms .zms-header p {
+	margin-bottom: 16px;
+	max-width: 900px;
+}
+
+.zms .zms-muted {
+	color: var(--color-text-maxcontrast);
+}
+
+.zms .zms-small {
+	font-size: 0.9em;
+}
+
+.zms .zms-nowrap {
+	white-space: nowrap;
+}
+
+.zms .zms-loading {
+	min-height: 60px;
+}
+
+.zms .zms-empty {
+	padding: 40px;
+	text-align: center;
+	color: var(--color-text-maxcontrast);
+}
+
+/* --- banners & cards ---------------------------------------------------- */
+
+.zms .zms-banner {
+	border-left: 4px solid var(--zms-info);
+	background: var(--color-background-hover);
+	padding: 10px 14px;
+	margin: 0 0 12px;
+	border-radius: var(--border-radius, 4px);
+}
+
+.zms .zms-banner.zms-warn { border-color: var(--zms-warn); }
+.zms .zms-banner.zms-bad { border-color: var(--zms-bad); }
+
+.zms .zms-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.zms .zms-card {
+	min-width: 140px;
+	padding: 12px 16px;
+	border-radius: var(--border-radius-large, 10px);
+	border: 1px solid var(--color-border);
+	border-top: 4px solid var(--zms-info);
+	background: var(--color-main-background);
+}
+
+.zms .zms-card.zms-ok { border-top-color: var(--zms-ok); }
+.zms .zms-card.zms-warn { border-top-color: var(--zms-warn); }
+.zms .zms-card.zms-bad, .zms .zms-card.zms-danger { border-top-color: var(--zms-bad); }
+
+.zms .zms-card-value {
+	font-size: 1.8em;
+	font-weight: bold;
+}
+
+/* --- badges -------------------------------------------------------------- */
+
+.zms .zms-badge {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 0.85em;
+	font-weight: 600;
+	color: #fff;
+	background: var(--zms-info);
+	white-space: nowrap;
+}
+
+.zms .zms-badge.zms-ok { background: var(--zms-ok); }
+.zms .zms-badge.zms-warn { background: var(--zms-warn); }
+.zms .zms-badge.zms-bad { background: var(--zms-bad); }
+.zms .zms-badge.zms-danger { background: var(--zms-danger); }
+.zms .zms-badge.zms-muted {
+	background: var(--color-background-dark);
+	color: var(--color-text-maxcontrast);
+}
+
+.zms .zms-tag {
+	display: inline-block;
+	padding: 0 6px;
+	border: 1px solid var(--color-border-dark);
+	border-radius: 6px;
+	font-size: 0.8em;
+	color: var(--color-text-maxcontrast);
+}
+
+/* --- toolbar & tables ------------------------------------------------------- */
+
+.zms .zms-toolbar {
+	display: flex;
+	gap: 8px;
+	margin: 16px 0 8px;
+	align-items: center;
+}
+
+.zms .zms-toolbar input[type="search"] {
+	flex: 1;
+	max-width: 420px;
+}
+
+.zms .zms-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.zms #zms-list {
+	overflow-x: auto;
+}
+
+.zms .zms-subject {
+	min-width: 220px;
+	overflow-wrap: anywhere;
+}
+
+.zms .zms-table th {
+	text-align: left;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+	border-bottom: 1px solid var(--color-border);
+	padding: 8px 6px;
+}
+
+.zms .zms-table td {
+	border-bottom: 1px solid var(--color-border);
+	padding: 8px 6px;
+	vertical-align: top;
+}
+
+.zms .zms-messages tbody tr {
+	cursor: pointer;
+}
+
+.zms .zms-table tbody tr:hover {
+	background: var(--color-background-hover);
+}
+
+.zms .zms-messages tr.zms-row-dangerous td:first-child { box-shadow: inset 4px 0 0 var(--zms-danger); }
+.zms .zms-messages tr.zms-row-spam td:first-child { box-shadow: inset 4px 0 0 var(--zms-bad); }
+.zms .zms-messages tr.zms-row-suspect td:first-child { box-shadow: inset 4px 0 0 var(--zms-warn); }
+
+.zms .zms-from {
+	max-width: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zms .zms-from .zms-muted {
+	display: block;
+	font-size: 0.85em;
+}
+
+.zms .zms-reason {
+	font-size: 0.85em;
+	color: var(--zms-warn);
+}
+
+.zms .zms-url code, .zms .zms-link-url code {
+	word-break: break-all;
+}
+
+.zms .zms-unsub, .zms .zms-small-btn {
+	padding: 2px 10px;
+	min-height: 28px;
+	font-size: 0.9em;
+	margin: 0;
+}
+
+.zms .zms-pager {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: center;
+	margin: 16px 0;
+}
+
+/* --- detail panel --------------------------------------------------------------- */
+
+.zms .zms-detail {
+	position: fixed;
+	top: var(--header-height, 50px);
+	right: 0;
+	bottom: 0;
+	width: min(560px, 100vw);
+	overflow-y: auto;
+	background: var(--color-main-background);
+	border-left: 1px solid var(--color-border);
+	box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
+	padding: 20px 24px 40px;
+	z-index: 1500;
+}
+
+.zms .zms-detail h3 {
+	margin: 0 32px 8px 0;
+	font-size: 1.3em;
+}
+
+.zms .zms-detail h4 {
+	margin: 18px 0 6px;
+	font-weight: 600;
+}
+
+.zms .zms-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 36px;
+	height: 36px;
+	background-color: transparent;
+	border: none;
+}
+
+.zms .zms-reasons li, .zms .zms-links li, .zms .zms-atts li {
+	padding: 4px 0;
+	border-bottom: 1px dashed var(--color-border);
+}
+
+.zms .zms-points {
+	display: inline-block;
+	min-width: 32px;
+	font-weight: bold;
+	text-align: right;
+	margin-right: 6px;
+}
+
+.zms .zms-points.zms-plus { color: var(--zms-bad); }
+.zms .zms-points.zms-minus { color: var(--zms-ok); }
+
+.zms .zms-link-host {
+	font-weight: 600;
+	margin: 0 4px;
+}
+
+.zms .zms-auth th {
+	padding-right: 6px;
+	color: var(--color-text-maxcontrast);
+}
+
+.zms .zms-auth td {
+	padding-right: 18px;
+}
+
+.zms .zms-unsub-box {
+	margin: 12px 0;
+	padding: 12px;
+	border-radius: var(--border-radius-large, 10px);
+	border: 2px solid var(--zms-info);
+	background: var(--color-primary-element-light, var(--color-background-hover));
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.zms .zms-unsub-box.zms-ok { border-color: var(--zms-ok); }
+.zms .zms-unsub-box.zms-warn { border-color: var(--zms-warn); }
+
+.zms .zms-unsub-box button {
+	align-self: flex-start;
+}
+
+.zms .zms-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+/* --- link checker ---------------------------------------------------------------- */
+
+.zms .zms-check {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.zms .zms-check input[type="url"] {
+	flex: 1;
+	min-width: 300px;
+	max-width: 700px;
+}
+
+.zms .zms-scan {
+	margin-top: 16px;
+	padding: 12px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large, 10px);
+}
+
+.zms .zms-scan code {
+	word-break: break-all;
+}
+
+/* --- admin ---------------------------------------------------------------------------- */
+
+.zms-admin fieldset {
+	margin: 20px 0;
+	padding: 12px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-large, 10px);
+	max-width: 960px;
+}
+
+.zms-admin legend {
+	font-weight: bold;
+	font-size: 1.1em;
+	padding: 0 6px;
+}
+
+.zms-admin .zms-field {
+	margin: 10px 0;
+}
+
+.zms-admin .zms-field > label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 2px;
+}
+
+.zms-admin .zms-field.zms-check-field > label {
+	display: inline;
+}
+
+.zms-admin .zms-field input[type="text"],
+.zms-admin .zms-field input[type="password"],
+.zms-admin .zms-field input[type="email"],
+.zms-admin .zms-field select,
+.zms-admin .zms-field textarea {
+	width: 100%;
+	max-width: 520px;
+}
+
+.zms-admin .zms-field input[type="number"] {
+	width: 120px;
+}
+
+.zms-admin .zms-field em {
+	display: block;
+	font-style: normal;
+	color: var(--color-text-maxcontrast);
+	font-size: 0.9em;
+}
+
+.zms-admin .zms-edit input {
+	width: 100%;
+	margin: 0;
+}
+
+.zms-admin .zms-test-result {
+	margin-left: 8px;
+}
+
+.zms .zms-ok-text { color: var(--zms-ok); }
+.zms .zms-bad-text { color: var(--zms-bad); }
+
+.zms-admin .zms-log {
+	max-height: 400px;
+	overflow: auto;
+	background: var(--color-background-dark);
+	padding: 12px;
+	border-radius: var(--border-radius, 4px);
+	white-space: pre-wrap;
+	font-size: 0.85em;
+}
+
+.zms-admin .zms-status {
+	margin: 8px 0 0;
+}
+
+.zms-admin .zms-btn-icon {
+	padding-left: 34px;
+	background-position: 10px center;
+}
+
+.zms .zms-tag.zms-tag-spy {
+	border-color: var(--zms-warn);
+	color: var(--zms-warn);
+}

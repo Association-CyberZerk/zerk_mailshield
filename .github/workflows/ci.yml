@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, dom, zip, openssl
+          tools: phpunit:9.6
+      - name: Lint
+        run: find lib tests scripts templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Unit tests
+        run: phpunit -c tests/phpunit.xml
+      - name: Translations
+        run: php scripts/l10n.php check
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: for f in js/*.js; do node --check "$f"; done
+
+  info-xml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: curl -fsSL -o info.xsd https://apps.nextcloud.com/schema/apps/info.xsd
+      - run: xmllint --noout --schema info.xsd appinfo/info.xml
