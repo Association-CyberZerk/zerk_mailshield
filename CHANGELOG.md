@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-05
+
+### Security
+- Saved passwords and API keys are bound to their server: changing the IMAP or SMTP server or account, or a reputation service address, now requires typing the secret again, so it cannot be redirected to another host.
+- IMAP commands refuse control characters, and the Message-ID used to find a message is checked before being sent to the server.
+- Folder names, alias names and other single-line settings are stripped of control characters.
+- The Newsletters page no longer shows the unsubscriptions made for a colleague's alias.
+- Unexpected server errors are only detailed to administrators; other users get a generic message.
+- The unsubscribe page is only opened for http(s) addresses, and DMARC archives are read with a size cap.
+
 ## [1.0.2] - 2026-12-05
 
 ### Fixed
@@ -33,6 +43,7 @@ First public release.
 - `occ mailshield:*` commands to run, test, manage aliases, rules, folders and quarantine.
 - English and French translations.
 
+[1.0.3]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.3
 [1.0.2]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.0

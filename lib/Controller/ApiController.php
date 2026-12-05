@@ -147,6 +147,10 @@ class ApiController extends Controller {
 			$visible = $this->aliases->visibleAliasesFor($this->uid());
 			$unsubscriptions = [];
 			foreach ($this->unsubs->findAll() as $u) {
+				// Unsubscriptions done for a colleague's alias stay private to them
+				if ($visible !== null && !in_array(strtolower((string)$u->getAlias()), $visible, true)) {
+					continue;
+				}
 				$unsubscriptions[strtolower($u->getListKey())][] = $u->jsonSerialize();
 			}
 			$out = [];
@@ -254,7 +258,9 @@ class ApiController extends Controller {
 			return new JSONResponse(['message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
 		} catch (\Throwable $e) {
 			$this->logger->error('API error: ' . $e->getMessage(), ['exception' => $e]);
-			return new JSONResponse(['message' => $e->getMessage()], Http::STATUS_INTERNAL_SERVER_ERROR);
+			// Server details (mailbox, paths, SQL) are for administrators and the log only
+			$message = $this->isAdmin() ? $e->getMessage() : $this->l->t('Something went wrong. An administrator can find the details in the Nextcloud log.');
+			return new JSONResponse(['message' => $message], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 	}
 

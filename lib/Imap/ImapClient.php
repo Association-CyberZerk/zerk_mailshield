@@ -444,10 +444,12 @@ class ImapClient {
 
 	/** Find a message by Message-ID in the selected mailbox. */
 	public function findByMessageId(string $messageId): ?int {
-		if ($messageId === '') {
+		$messageId = trim($messageId, '<>');
+		// Sender-controlled: only printable ASCII is a valid Message-ID
+		if ($messageId === '' || !preg_match('/^[\x21-\x7e]{1,250}$/', $messageId)) {
 			return null;
 		}
-		$uids = $this->searchUids('HEADER Message-ID ' . self::quote('<' . trim($messageId, '<>') . '>'));
+		$uids = $this->searchUids('HEADER Message-ID ' . self::quote('<' . $messageId . '>'));
 		return $uids === [] ? null : max($uids);
 	}
 
@@ -545,6 +547,10 @@ class ImapClient {
 	}
 
 	public static function quote(string $s): string {
+		// A CR or LF would end the command early and let the rest run as a new one
+		if (preg_match('/[\x00\r\n]/', $s)) {
+			throw new ImapException('Refusing to send a control character to the IMAP server');
+		}
 		return '"' . str_replace(['\\', '"'], ['\\\\', '\\"'], $s) . '"';
 	}
 

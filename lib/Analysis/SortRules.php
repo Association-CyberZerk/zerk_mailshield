@@ -33,7 +33,7 @@ final class SortRules {
 			}
 			$field = in_array($row['field'] ?? '', self::FIELDS, true) ? $row['field'] : 'from';
 			$contains = trim((string)($row['contains'] ?? ''));
-			$folder = trim(str_replace('\\', '/', (string)($row['folder'] ?? '')), '/ ');
+			$folder = trim(str_replace('\\', '/', preg_replace('/[\x00-\x1f\x7f]/', '', (string)($row['folder'] ?? '')) ?? ''), '/ ');
 			if ($contains === '' || $folder === '' || strtoupper($folder) === 'INBOX') {
 				continue;
 			}

@@ -172,7 +172,8 @@ class Settings {
 					}
 					break;
 				default:
-					$this->config->setValueString(Application::APP_ID, $key, trim((string)$value), true);
+					// Single-line values (hosts, folders, users): control characters have no place there
+					$this->config->setValueString(Application::APP_ID, $key, trim(preg_replace('/[\x00-\x1f\x7f]/', '', (string)$value) ?? ''), true);
 			}
 		}
 	}

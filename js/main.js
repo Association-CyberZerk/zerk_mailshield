@@ -455,7 +455,7 @@
 		button.disabled = true
 		try {
 			const r = await api('POST', `/messages/${id}/unsubscribe`)
-			if (r.status === 'manual' && r.url) {
+			if (r.status === 'manual' && /^https?:\/\//i.test(r.url || '')) {
 				toast(r.detail)
 				window.open(r.url, '_blank', 'noopener,noreferrer')
 			} else if (r.status === 'failed') {

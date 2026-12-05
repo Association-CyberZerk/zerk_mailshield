@@ -70,7 +70,7 @@ Or manually, from a release tarball:
 
 ```bash
 cd /var/www/nextcloud/apps            # or custom_apps
-tar xzf zerk_mailshield-1.0.2.tar.gz
+tar xzf zerk_mailshield-1.0.3.tar.gz
 chown -R www-data:www-data zerk_mailshield
 sudo -u www-data php occ app:enable zerk_mailshield
 ```

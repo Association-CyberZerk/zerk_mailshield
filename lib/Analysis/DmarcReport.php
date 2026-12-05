@@ -136,7 +136,7 @@ final class DmarcReport {
 					continue;
 				}
 				if (str_ends_with(strtolower($stat['name']), '.xml')) {
-					$content = $zip->getFromIndex($i);
+					$content = $zip->getFromIndex($i, self::MAX_XML_BYTES);
 					$zip->close();
 					return $content === false ? null : $content;
 				}
