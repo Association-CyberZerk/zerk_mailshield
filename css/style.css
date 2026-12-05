@@ -90,7 +90,8 @@
 	font-size: 0.9em;
 }
 
-.zms .zms-nowrap {
+.zms .zms-nowrap,
+.zms .zms-table td.zms-nowrap {
 	white-space: nowrap;
 }
 
@@ -210,6 +211,7 @@
 }
 
 .zms .zms-table td {
+	white-space: normal;
 	border-bottom: 1px solid var(--color-border);
 	padding: 8px 6px;
 	vertical-align: top;
@@ -227,14 +229,21 @@
 .zms .zms-messages tr.zms-row-spam td:first-child { box-shadow: inset 4px 0 0 var(--zms-bad); }
 .zms .zms-messages tr.zms-row-suspect td:first-child { box-shadow: inset 4px 0 0 var(--zms-warn); }
 
+.zms .zms-table td.zms-rcpt {
+	white-space: nowrap;
+}
+
 .zms .zms-from {
-	max-width: 260px;
+	max-width: 230px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 .zms .zms-from .zms-muted {
 	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	font-size: 0.85em;
 }
 

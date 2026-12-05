@@ -297,7 +297,7 @@
 				${esc(m.subject || t('(no subject)'))}
 				${m.reasons.length && m.verdict !== 'clean' ? `<div class="zms-reason">${esc(m.reasons[0].label)}</div>` : ''}
 			</td>
-			<td class="zms-small">${esc((m.recipients || []).join(', ') || '—')}</td>
+			<td class="zms-small zms-rcpt">${(m.recipients || []).map(r => `<div title="${esc(r)}">${esc(r.split('@')[0])}@</div>`).join('') || '—'}</td>
 			<td>${badge(m.verdict)}
 				${m.scanPending ? `<span class="zms-badge zms-info" title="${esc(t('Links are still being checked'))}">…</span>` : ''}
 				${m.overridden ? `<span class="zms-muted" title="${esc(t('Decided by a person'))}">✋</span>` : ''}</td>

@@ -30,7 +30,7 @@ Free and open source. Installation, configuration and support are available from
 Dossiers et étiquettes sont créés sur le serveur IMAP : ils apparaissent tels quels dans Nextcloud Mail, sur mobile et dans tout client mail. Rien n'est supprimé sans prévenir : un mail en quarantaine se libère en un clic.
 
 Libre et gratuit. Installation, configuration et support proposés par [l'Association CyberZerk](https://github.com/Association-CyberZerk/zerk_mailshield#professional-services).]]></description>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="contact@association-cyberzerk.fr" homepage="https://github.com/PercevalFox">PercevalFox</author>
 	<author mail="contact@association-cyberzerk.fr" homepage="https://github.com/Association-CyberZerk">Association CyberZerk</author>
@@ -40,8 +40,11 @@ Libre et gratuit. Installation, configuration et support proposés par [l'Associ
 	<website>https://github.com/Association-CyberZerk/zerk_mailshield</website>
 	<bugs>https://github.com/Association-CyberZerk/zerk_mailshield/issues</bugs>
 	<repository type="git">https://github.com/Association-CyberZerk/zerk_mailshield.git</repository>
+	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/hero.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/messages.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/details.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/newsletters.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/dmarc.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/Association-CyberZerk/zerk_mailshield/main/screenshots/admin.png</screenshot>
 	<dependencies>
 		<php min-version="8.1"/>

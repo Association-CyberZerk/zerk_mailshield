@@ -2,7 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - 2026-12-01
+## [1.0.1] - 2026-12-05
+
+### Fixed
+- Message list: long subjects and addresses wrap again instead of pushing the verdict and links columns off screen. The "To" column shows the alias name, with the full address on hover.
+
+### Changed
+- New screenshots.
+- CI and publishing workflows use the current versions of the GitHub actions.
+
+## [1.0.0] - 2026-12-05
 
 First public release.
 
@@ -19,4 +28,5 @@ First public release.
 - `occ mailshield:*` commands to run, test, manage aliases, rules, folders and quarantine.
 - English and French translations.
 
+[1.0.1]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.0

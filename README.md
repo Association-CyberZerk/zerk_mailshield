@@ -9,7 +9,7 @@ Mail Shield fixes that. It watches the shared IMAP mailbox and, for every new me
 [![Nextcloud 32–35](https://img.shields.io/badge/Nextcloud-32%E2%80%9335-0082c9)](https://apps.nextcloud.com/apps/zerk_mailshield)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-![Messages](screenshots/messages.png)
+![CyberZerk Mail Shield](screenshots/hero.png)
 
 ## Features
 
@@ -49,9 +49,11 @@ Mail Shield fixes that. It watches the shared IMAP mailbox and, for every new me
 - Human decisions win: a released or quarantined message keeps its verdict.
 - Fully translated into English and French.
 
-| Message details | Administration |
+| Messages | Why a message was quarantined |
 |---|---|
-| ![Details](screenshots/details.png) | ![Settings](screenshots/admin.png) |
+| ![Messages](screenshots/messages.png) | ![Details](screenshots/details.png) |
+| **Newsletters** | **DMARC reports** |
+| ![Newsletters](screenshots/newsletters.png) | ![DMARC](screenshots/dmarc.png) |
 
 ## Requirements
 
@@ -68,7 +70,7 @@ Or manually, from a release tarball:
 
 ```bash
 cd /var/www/nextcloud/apps            # or custom_apps
-tar xzf zerk_mailshield-1.0.0.tar.gz
+tar xzf zerk_mailshield-1.0.1.tar.gz
 chown -R www-data:www-data zerk_mailshield
 sudo -u www-data php occ app:enable zerk_mailshield
 ```
