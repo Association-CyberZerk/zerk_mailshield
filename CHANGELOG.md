@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-05
+
+### Fixed
+- App Store screenshots now point to the release tag, so each version keeps its own images and the App Store image cache picks them up.
+
 ## [1.0.1] - 2026-12-05
 
 ### Fixed
@@ -28,5 +33,6 @@ First public release.
 - `occ mailshield:*` commands to run, test, manage aliases, rules, folders and quarantine.
 - English and French translations.
 
+[1.0.2]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Association-CyberZerk/zerk_mailshield/releases/tag/v1.0.0
